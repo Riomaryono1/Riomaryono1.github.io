@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Special for Arra ❤️</title>
+    <style>
+        body, html {
+            margin: 0; padding: 0;
+            font-family: 'Poppins', sans-serif;
+            background: #ffafbd;
+            background: linear-gradient(135deg, #ffafbd, #ffc3a0);
+            height: 100vh; display: flex;
+            justify-content: center; align-items: center;
+            overflow: hidden;
+        }
+
+        /* Overlay Awal */
+        #overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(255, 130, 150, 0.98);
+            z-index: 999; display: flex;
+            flex-direction: column; justify-content: center; align-items: center;
+            transition: 0.8s ease;
+        }
+
+        /* Kartu Utama */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-radius: 30px; padding: 40px;
+            text-align: center; border: 1px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            max-width: 380px; width: 85%;
+            z-index: 10; animation: float 3s ease-in-out infinite;
+        }
+
+        .profile-img {
+            width: 130px; height: 130px; border-radius: 50%;
+            border: 5px solid white; margin-bottom: 20px;
+            object-fit: cover; box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        h1 { color: #fff; text-shadow: 2px 2px 4px rgba(0,0,0,0.1); margin-bottom: 10px; }
+        
+        #typing-text {
+            color: #444; min-height: 80px;
+            line-height: 1.6; font-size: 1.05rem;
+        }
+
+        .btn-main {
+            background: #fff; color: #d63384;
+            border: none; padding: 12px 35px;
+            border-radius: 50px; cursor: pointer;
+            font-weight: bold; font-size: 1rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: 0.3s; margin-top: 20px;
+        }
+
+        .btn-main:hover { transform: scale(1.1); background: #f8f8f8; }
+
+        /* Kelopak Bunga */
+        .leaf {
+            position: absolute; width: 15px; height: 15px;
+            background: #ffcfe2; border-radius: 0 50% 0 50%;
+            opacity: 0.6; z-index: 1; animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-10vh) rotate(0deg); }
+            100% { transform: translateY(110vh) rotate(720deg); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+    <div id="overlay">
+        <h2 style="color: white; font-family: 'Segoe UI';">Ada sesuatu untuk Arra...</h2>
+        <button class="btn-main" onclick="startApp()">Buka Sekarang ❤️</button>
+    </div>
+
+    <audio id="myAudio" loop>
+        <source src="lagu.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="leaves-container"></div>
+
+    <div class="container">
+        <div class="glass-card">
+            <img src="gambar1.png" alt="Arra" class="profile-img">
+            <h1>Hai Arra Cantik ❤️</h1>
+            
+            <div id="typing-text"></div>
+
+            <div id="final-wish" class="hidden">
+                <p style="font-weight: bold; color: #d63384; font-size: 1.2rem;">Maukah kamu menua bersamaku? 🥰tapi nanti aja jawab nya kalau kamu udah yakin</p>
+                <p style="font-size: 0.8rem; color: #666; margin-top: 15px;">🎶 Jaz - Bersamamu</p>
+            </div>
+
+            <button id="btn-next" class="btn-main hidden" onclick="showFinal()">Klik ini, Arra</button>
+        </div>
+    </div>
+
+    <script>
+        const audio = document.getElementById('myAudio');
+        const textElement = document.getElementById('typing-text');
+        
+        // Pesan Romantis & Penyemangat
+        const message = "Arra, terima kasih sudah menjadi bagian terindah dalam hidupku. Kamu adalah alasan aku tersenyum setiap hari. Jangan pernah merasa lelah ya? Kamu itu hebat, kamu kuat, dan kamu berharga. Apapun yang kamu lalui hari ini, ingatlah kalau aku akan selalu ada di sini untuk mendukungmu. Semangat terus ya perempuanku! ❤️";
+
+        function startApp() {
+            document.getElementById('overlay').style.opacity = "0";
+            setTimeout(() => {
+                document.getElementById('overlay').style.display = "none";
+                audio.play();
+                typeWriter(0);
+            }, 800);
+        }
+
+        function typeWriter(i) {
+            if (i < message.length) {
+                textElement.innerHTML += message.charAt(i);
+                setTimeout(() => typeWriter(i + 1), 50);
+            } else {
+                document.getElementById('btn-next').classList.remove('hidden');
+            }
+        }
+
+        function showFinal() {
+            document.getElementById('typing-text').classList.add('hidden');
+            document.getElementById('btn-next').classList.add('hidden');
+            document.getElementById('final-wish').classList.remove('hidden');
+            
+            // Ledakan kelopak bunga lebih banyak
+            for(let i=0; i<50; i++) {
+                setTimeout(createLeaf, i * 20);
+            }
+        }
+
+        function createLeaf() {
+            const container = document.getElementById('leaves-container');
+            const leaf = document.createElement('div');
+            leaf.classList.add('leaf');
+            leaf.style.left = Math.random() * 100 + "vw";
+            leaf.style.animationDuration = Math.random() * 3 + 2 + "s";
+            leaf.style.backgroundColor = ['#fff', '#ffafbd', '#ffcfe2'][Math.floor(Math.random()*3)];
+            container.appendChild(leaf);
+            setTimeout(() => { leaf.remove(); }, 5000);
+        }
+
+        setInterval(createLeaf, 400);
+    </script>
+</body>
+</html>
